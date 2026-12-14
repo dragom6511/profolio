@@ -60,6 +60,46 @@ window.SERIES = [
 window.ARTWORKS = [
   // ─── No-series ──────────────────────────────────────────────────────────
   {
+    id: "63",
+    src: "assets/artwork-63.webp",
+    aspect: 2134 / 1748,
+    year: 2026,
+    medium: { zh: "油性粉彩、紙", en: "Oil pastel on paper" },
+    size: { zh: "43.9 × 36.5 公分", en: "43.9 × 36.5 cm" },
+    zh: { title: "鏡中自我", sub: "" },
+    en: { title: "Self in the Mirror", sub: "" },
+  },
+  {
+    id: "64",
+    src: "assets/artwork-64.webp",
+    aspect: 1,
+    year: 2026,
+    medium: { zh: "油性粉彩、畫布", en: "Oil pastel on canvas" },
+    size: { zh: "40.0 × 40.0 公分", en: "40.0 × 40.0 cm" },
+    zh: { title: "生日蠟燭", sub: "" },
+    en: { title: "Birthday Candles", sub: "" },
+  },
+  {
+    id: "65",
+    src: "assets/artwork-65.webp",
+    aspect: 2576 / 1653,
+    year: 2026,
+    medium: { zh: "粉彩、紙", en: "Soft pastel on paper" },
+    size: { zh: "", en: "" }, // 尺寸待補
+    zh: { title: "夏日與雲", sub: "" },
+    en: { title: "Summer and Clouds", sub: "" },
+  },
+  {
+    id: "66",
+    src: "assets/artwork-66.webp",
+    aspect: 1536 / 2362,
+    year: 2026,
+    medium: { zh: "粉彩、砂卡紙", en: "Soft pastel on sanded paper" },
+    size: { zh: "", en: "" }, // 尺寸待補
+    zh: { title: "奔馳", sub: "" },
+    en: { title: "Racing Through", sub: "" },
+  },
+  {
     id: "62",
     src: "assets/artwork-62.webp",
     video: "assets/artwork-62.mp4",

@@ -5,8 +5,11 @@
 function LandingSpotlight({ t, lang, onEnter, onOpen }) {
   // Curate which works hang on the wall. Skip W-02 panorama and anything
   // wider than ~1.7:1 so the row stays balanced. Cap at 5 frames.
+  // Works without a recorded size are left off the wall until their size is
+  // filled in, so every piece on it hangs at its true relative scale.
+  const hasSize = (w) => !!(w.size && (w.size.zh || w.size.en));
   const wallWorks = window.ARTWORKS.
-  filter((w) => w.src && w.id !== "02" && (typeof w.aspect !== "number" || w.aspect <= 1.7)).
+  filter((w) => w.src && w.id !== "02" && hasSize(w) && (typeof w.aspect !== "number" || w.aspect <= 1.7)).
   slice(0, 5);
 
   // Per-piece display size driven by the work's REAL physical dimensions.
