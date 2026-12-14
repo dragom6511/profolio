@@ -162,6 +162,7 @@ window.ARTWORKS = [
   },
   {
     id: "03",
+    wall: false, // 不上首頁牆面
     bordered: true,
     src: "assets/artwork-03.jpg",
     postUrl: "https://www.instagram.com/p/DUtAZStkqmb/?img_index=1",

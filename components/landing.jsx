@@ -9,7 +9,7 @@ function LandingSpotlight({ t, lang, onEnter, onOpen }) {
   // filled in, so every piece on it hangs at its true relative scale.
   const hasSize = (w) => !!(w.size && (w.size.zh || w.size.en));
   const wallWorks = window.ARTWORKS.
-  filter((w) => w.src && w.id !== "02" && hasSize(w) && (typeof w.aspect !== "number" || w.aspect <= 1.7)).
+  filter((w) => w.src && w.id !== "02" && w.wall !== false && hasSize(w) && (typeof w.aspect !== "number" || w.aspect <= 1.7)).
   slice(0, 5);
 
   // Per-piece display size driven by the work's REAL physical dimensions.
