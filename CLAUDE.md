@@ -26,6 +26,7 @@
 1. 使用者提供原圖（任意大小）+ 作品資訊
 2. 用 run_script + OffscreenCanvas.convertToBlob 壓成 WebP（quality ~0.82），保留透明則維持透明
    - 中文檔名先 copy 成 ASCII 檔名再讓 run_script 讀取
+   - ⚠️ 原圖常帶 Adobe RGB 色彩描述檔：壓縮前一定要先轉成 sRGB 並嵌入 sRGB 描述檔，否則網站上會有色差（2026/12 W63–W66 曾發生）
 3. 存進 `assets/`，命名 `artwork-NN.webp`（接續現有編號）
 4. 在 `data.js` 的 ARTWORKS 陣列加入項目（id、src、aspect=寬/高、year、medium、size、zh/en title）
 5. 打包新圖 + data.js 給使用者 push
