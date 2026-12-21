@@ -60,7 +60,7 @@ function GallerySpotlight({ t, lang, index, setIndex, onPickSeries, activeSeries
           <div
             className="gx-spot-frame gx-spot-frame--incoming gx-spot-frame--zoomable"
             key={work.id}
-            style={{ aspectRatio: window.aspectFor(work) }}
+            style={{ aspectRatio: window.aspectFor(work), "--ar": window.aspectFor(work) }}
             onClick={() => onZoom && onZoom(safeIdx)}
             title={lang === "zh" ? "放大檢視" : "View larger"}>
             <div className="gx-spot-beam" />
@@ -71,7 +71,7 @@ function GallerySpotlight({ t, lang, index, setIndex, onPickSeries, activeSeries
           {outgoing &&
           <div
             className={`gx-spot-frame gx-spot-frame--outgoing gx-spot-frame--${outgoing.dir}`}
-            style={{ aspectRatio: window.aspectFor(outgoing.work) }}
+            style={{ aspectRatio: window.aspectFor(outgoing.work), "--ar": window.aspectFor(outgoing.work) }}
             key={`out-${outgoing.work.id}-${Date.now()}`}>
             
               <div className="gx-spot-beam" />
@@ -276,6 +276,18 @@ function Gallery({ t, lang, layout, setLayout, index, setIndex, seriesFilter, se
   // being studied full-screen, or null when closed.
   const [zoom, setZoom] = React.useState(null);
 
+  // On phones the series pills sit on one row that scrolls sideways: keep
+  // the chosen series in view (scrolls only that row, never the page).
+  const subRef = React.useRef(null);
+  React.useEffect(() => {
+    const row = subRef.current;
+    const pill = row && row.querySelector(".gx-filter-sub-pill.active");
+    if (!row || !pill || row.scrollWidth <= row.clientWidth) return;
+    const left = pill.offsetLeft - row.offsetLeft;
+    const target = Math.max(0, Math.min(left - 8, row.scrollWidth - row.clientWidth));
+    row.scrollTo({ left: target, behavior: "smooth" });
+  }, [seriesFilter]);
+
   return (
     <section className="page page-gallery">
       <header className="gx-head">
@@ -304,7 +316,7 @@ function Gallery({ t, lang, layout, setLayout, index, setIndex, seriesFilter, se
               {t.gallery.filter_series}
             </button>
           </div>
-          <div className="gx-filter-sub" aria-hidden={seriesFilter === "all"}>
+          <div className="gx-filter-sub" ref={subRef} aria-hidden={seriesFilter === "all"}>
               {seriesFilter !== "all" && populatedSeries.map((s) =>
             <button
               key={s.id}
