@@ -174,7 +174,7 @@ function LandingSpotlight({ t, lang, onEnter, onOpen }) {
       </div>
       <div className="gh-corner-r mono">
         <div>{window.ARTWORKS.length} works</div>
-        <div className="sub">2021 — 2026</div>
+        <div className="sub">2020 — 2026</div>
       </div>
     </section>);
 
@@ -202,7 +202,7 @@ function LandingManifesto({ t, lang, onEnter }) {
               {t.landing.enter} →
             </button>
             <div className="mf-meta mono">
-              <div>{window.ARTWORKS.length} works ／ 2021–2026</div>
+              <div>{window.ARTWORKS.length} works ／ 2020–2026</div>
               <div>{t.artist} ／ {t.artist_en}</div>
             </div>
           </div>
