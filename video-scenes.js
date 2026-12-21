@@ -90,7 +90,7 @@ function sceneHome(ctx, lt) {
 
   // eyebrow (top-left)
   ctx.globalAlpha = E.outCubic(seg(lt, 0.1, 0.8));
-  fillTextC(ctx, "個人作品集 ｜ 二〇二一 – 二〇二六", X0 + 46, Y0 + 72, `400 19px ${FMONO}`, C.moon, 3, "left");
+  fillTextC(ctx, "個人作品集 ｜ 二〇二〇 – 二〇二六", X0 + 46, Y0 + 72, `400 19px ${FMONO}`, C.moon, 3, "left");
   ctx.globalAlpha = 1;
 
   // ── layout the hang row ──
@@ -180,7 +180,7 @@ function sceneHome(ctx, lt) {
   fillTextC(ctx, "吳享龍", X0 + 46, Y0 + CHT - 78, `400 20px ${FMONO}`, C.bone3, 2, "left");
   fillTextC(ctx, "繪畫工作者", X0 + 46, Y0 + CHT - 50, `400 16px ${FMONO}`, C.bone4, 2, "left");
   fillTextC(ctx, `${(window.ARTWORKS_COUNT || 59)} works`, X0 + CWD - 46, Y0 + CHT - 78, `400 20px ${FMONO}`, C.bone3, 2, "right");
-  fillTextC(ctx, "2021 — 2026", X0 + CWD - 46, Y0 + CHT - 50, `400 16px ${FMONO}`, C.bone4, 2, "right");
+  fillTextC(ctx, "2020 — 2026", X0 + CWD - 46, Y0 + CHT - 50, `400 16px ${FMONO}`, C.bone4, 2, "right");
   ctx.globalAlpha = 1;
 }
 sceneHome.url = "dragom.art";

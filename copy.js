@@ -15,7 +15,7 @@ window.COPY = {
       contact: "聯絡",
     },
     landing: {
-      eyebrow: "個人作品集 ｜ 二〇二一 – 二〇二六",
+      eyebrow: "個人作品集 ｜ 二〇二〇 – 二〇二六",
       hero_title: "在空無一人的世界，",
       hero_title_2: "來一場與自我的對話。",
       hero_lede:
@@ -117,7 +117,7 @@ window.COPY = {
       contact: "Contact",
     },
     landing: {
-      eyebrow: "Selected works ｜ 2021 – 2026",
+      eyebrow: "Selected works ｜ 2020 – 2026",
       hero_title: "In a world with no one in it,",
       hero_title_2: "a conversation with the self.",
       hero_lede:
