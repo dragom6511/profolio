@@ -1907,3 +1907,14 @@ em { font-family: var(--serif); font-style: italic; }
   }
   .gx-spot-frame--outgoing { top: 0; left: 0; right: 0; }
 }
+
+/* ── Works page on computers ───────────────────────────────────────────
+ * Fit the painting, its title and its details in the window on arrival,
+ * also on short windows (laptops, Windows display scaling at 125–150%).
+ * The painting area takes what is left after the header and the caption,
+ * between 240px and the original 620px. */
+@media (min-width: 761px) {
+  .page-gallery .gx-head { margin-bottom: 0; padding-bottom: 14px; }
+  .gx-stage { padding: clamp(12px, 2.5vh, 32px) 0 clamp(10px, 2vh, 24px); }
+  .gx-spot-art { height: clamp(240px, calc(100vh - 400px), 620px); }
+}
