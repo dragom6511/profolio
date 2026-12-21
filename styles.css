@@ -1853,3 +1853,57 @@ em { font-family: var(--serif); font-style: italic; }
   .lb-nav-r { justify-self: end; }
   .lb-figure { max-height: min(100%, 62vh); }
 }
+
+/* ── Works page on phones ──────────────────────────────────────────────
+ * Keep the header compact so the painting is fully in view on arrival:
+ * 全部／系列 stays beside the title, the series pills sit on one row
+ * (swipe sideways if they don't fit) with the counter at its end, and the
+ * header is the same height in both modes so nothing jumps.
+ * The painting area follows the work's own proportions instead of a
+ * fixed 340px box, so there is no empty band above a landscape piece. */
+@media (max-width: 760px) {
+  .page-gallery .gx-head {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    column-gap: 12px;
+    row-gap: 12px;
+    align-items: start;
+    margin-bottom: 0;
+    padding-bottom: 14px;
+  }
+  .page-gallery .gx-head-l { grid-column: 1; grid-row: 1; min-width: 0; }
+  .page-gallery .gx-head-r { display: contents; }
+  .page-gallery .gx-filter { grid-column: 2; grid-row: 1; flex-wrap: nowrap; }
+  .page-gallery .gx-filter-pill { white-space: nowrap; }
+  .page-gallery .gx-filter-sub {
+    grid-column: 1; grid-row: 2;
+    margin-top: 0;
+    min-width: 0;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+    /* fade the right edge so a cut-off pill reads as "more this way" */
+    -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 28px), transparent);
+            mask-image: linear-gradient(90deg, #000 calc(100% - 28px), transparent);
+    padding-right: 24px;
+  }
+  .page-gallery .gx-filter-sub::-webkit-scrollbar { display: none; }
+  .page-gallery .gx-filter-sub-pill { white-space: nowrap; flex: 0 0 auto; }
+  .page-gallery .gx-head-r .page-meta {
+    grid-column: 2; grid-row: 2;
+    margin: 0;
+    align-self: center;
+    justify-self: end;
+  }
+
+  .gx-stage { padding: 16px 0 20px; }
+  .gx-spot-art { height: auto; }
+  .gx-spot-frame {
+    height: auto;
+    max-width: 100%;
+    width: min(100%, calc(58svh * var(--ar, 1)));
+    margin: 0 auto;
+  }
+  .gx-spot-frame--outgoing { top: 0; left: 0; right: 0; }
+}
