@@ -4,18 +4,21 @@
 // Masonry: column-flow varied heights.
 // Editorial: staggered, magazine-collage feel.
 
-function useKeyNav(prev, next) {
+// `paused` hands the arrow keys over to the lightbox while it is open. Two live
+// listeners would re-render between each other and drop key presses.
+function useKeyNav(prev, next, paused) {
   React.useEffect(() => {
+    if (paused) return;
     const onKey = (e) => {
       if (e.key === "ArrowLeft") prev();else
       if (e.key === "ArrowRight") next();
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [prev, next]);
+  }, [prev, next, paused]);
 }
 
-function GallerySpotlight({ t, lang, index, setIndex, onPickSeries, activeSeries, onZoom }) {
+function GallerySpotlight({ t, lang, index, setIndex, onPickSeries, activeSeries, onZoom, keysPaused }) {
   const list = window.ARTWORKS;
   const filtered = activeSeries === "all" ? list : list.filter((w) => w.series === activeSeries);
   const safeIdx = Math.max(0, Math.min(index, filtered.length - 1));
@@ -42,7 +45,7 @@ function GallerySpotlight({ t, lang, index, setIndex, onPickSeries, activeSeries
 
   const prev = () => {dirRef.current = "prev";setIndex((safeIdx - 1 + filtered.length) % filtered.length);};
   const next = () => {dirRef.current = "next";setIndex((safeIdx + 1) % filtered.length);};
-  useKeyNav(prev, next);
+  useKeyNav(prev, next, keysPaused);
 
   const wInfo = lang === "zh" ? work.zh : work.en;
   const medium = work.medium ? lang === "zh" ? work.medium.zh : work.medium.en : "—";
@@ -342,7 +345,8 @@ function Gallery({ t, lang, layout, setLayout, index, setIndex, seriesFilter, se
         index={index}
         setIndex={setIndex}
         activeSeries={seriesFilter}
-        onZoom={setZoom} />
+        onZoom={setZoom}
+        keysPaused={zoom !== null} />
 
       }
       {layout === "grid" &&

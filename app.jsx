@@ -371,7 +371,7 @@ function SiteFooter({ t, lang, setPage }) {
   return (
     <footer className="site-footer mono">
       <div className="ft-l">
-        <div className="ft-name">© 2026 {t.artist}  Dragom</div>
+        <div className="ft-name">© 2026 {lang === "zh" ? t.artist : t.artist_en}  Dragom</div>
         <div className="ft-note">{t.contact.footer_note}</div>
       </div>
       <div className="ft-r">
