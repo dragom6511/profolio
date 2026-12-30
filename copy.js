@@ -179,7 +179,7 @@ window.COPY = {
       ],
       cv_eyebrow: "Experience",
       cv: [
-        ["2024", "“Another Dimension” Taipei New Art Fair, Taipei World Trade Center Hall 1"],
+        ["2024", "“Another Dimension” Art Revolution Taipei, Taipei World Trade Center Hall 1"],
         ["2023", "“Where Hope Lies” illustration group exhibition, Dianmei Art Space"],
         ["2022", "Finalist — Dianmei Illustration Award, “Turning the Light of Hope”"],
       ],
